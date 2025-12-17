@@ -14,3 +14,12 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+import requests
+import matplotlib.pyplot as plt
+from datetime import datetime
+url = "https://api.github.com/repos/octocat/Hello-World/commits"
+commits = requests.get(url).json()
+dates = [datetime.fromisoformat(c['commit']['author']['date'][:-1]) for c in commits]
+plt.plot(sorted(dates), range(len(dates)))
+plt.title("My Coding Timeline")
+plt.show()
